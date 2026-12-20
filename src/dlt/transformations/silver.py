@@ -141,7 +141,6 @@ def search_events():
     return (
         spark.readStream
         .table("bronze.search_events")
-        .withColumnRenamed("collector_ts", "event_ts")
     )
 
 # COMMAND ----------
@@ -160,7 +159,6 @@ def impression_events():
     return (
         spark.readStream
         .table("bronze.impression_events")
-        .withColumnRenamed("collector_ts", "event_ts")
         .withColumn("position", integer("position"))
         .withColumn("is_bot", is_bot("is_bot"))
     )
@@ -201,7 +199,6 @@ def click_events():
     return (
         spark.readStream
         .table("bronze.click_events")
-        .withColumnRenamed("collector_ts", "event_ts")
         .withColumn("position", integer("position"))
         .withColumn("time_to_click_secs", numeric("time_to_click_secs"))
         .withColumn("is_bot", is_bot("is_bot"))
